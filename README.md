@@ -14,10 +14,10 @@ A Hermes Agent plugin by **BDT Talent Group**. Define explicit checks before a t
 
 ## Install
 
-Requires Hermes **0.22.4+**, Python **3.11+**, and Linux or macOS. The file adapter uses POSIX descriptor-relative reads; Windows is not supported in this version. Until the catalog PR is accepted by a maintainer, install from the repository:
+Requires Hermes **0.22.4+**, Python **3.11+**, and Linux or macOS. The file adapter uses POSIX descriptor-relative reads; Windows is not supported in this version. Hermes Receipts is listed in the official Hermes plugin catalog, so install it by name:
 
 ```sh
-hermes plugins install https://github.com/iket72183-collab/hermes-receipts
+hermes plugins install hermes-receipts
 hermes plugins enable hermes-receipts
 ```
 
@@ -84,7 +84,7 @@ Add `--interactive` to pause the real demo at its execution stages for recording
 - **Public exports:** omit raw command output, host IDs, commands, and workspace/workdir paths; strip URL userinfo, query strings, and fragments from both criteria and evidence. The digest still identifies the original private immutable criteria, not the redacted public spec. HTML escapes untrusted text and contains no scripts or remote assets. Redaction is best-effort, not a confidentiality guarantee: review before sharing. Public demos use synthetic data. Local lookup returns full private receipt details.
 - **Deletion:** stop processes using the plugin, then remove the active profile's `plugin-data/hermes-receipts/` directory through your file manager. Uninstalling the code does not remove receipts or copies exported elsewhere.
 
-Production registration uses public `ctx.register_*` APIs, public hooks, and `plugins.plugin_storage`. File reads additionally delegate to the core `agent.file_safety.get_read_block_error` guard as requested by catalog review; the validator flags this required safety import as private. Offline acceptance scripts use host dispatch infrastructure for testing; they are not imported by the plugin. The catalog template in `catalog/hermes-receipts.yaml` must be filled with the actual public repo and reviewed commit, never a placeholder pin.
+Production registration uses public `ctx.register_*` APIs, public hooks, and `plugins.plugin_storage`. File reads additionally delegate to the core `agent.file_safety.get_read_block_error` guard as requested by catalog review; the validator flags this required safety import as private. Offline acceptance scripts use host dispatch infrastructure for testing; they are not imported by the plugin. For maintainers updating the catalog: the official entry (`plugin-catalog/hermes-receipts.yaml` in the Hermes Agent repo) pins a reviewed commit, and the Hermes Marketplace shows the README from that pinned commit. When the README or plugin changes, bump the entry's `sha` to the new reviewed commit, never a placeholder pin; until then the Marketplace keeps showing the older README. The local template in `catalog/hermes-receipts.yaml` should carry the same public repo and reviewed commit.
 
 ## License
 
