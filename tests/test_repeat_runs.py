@@ -1,6 +1,5 @@
 """Regression tests for repeated terminal runs, seal races, ordering, and ancestor paths."""
 
-import importlib
 import json
 import unittest
 from datetime import datetime, timedelta, timezone

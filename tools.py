@@ -27,7 +27,6 @@ from .storage import (
     insert_attempt,
     list_attempts,
     new_attempt_id,
-    observation_for,
     observations_for,
     open_attempt_for_host,
     seal_attempt,
