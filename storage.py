@@ -297,11 +297,6 @@ def incomplete_pre_events_for(conn: sqlite3.Connection, attempt_id: str, check_i
     ))
 
 
-def observation_for(conn: sqlite3.Connection, attempt_id: str, check_id: str) -> dict[str, Any] | None:
-    items = observations_for(conn, attempt_id, check_id)
-    return items[0] if items else None
-
-
 def transaction(db_path: Path | None = None):
     class _Txn:
         def __enter__(self) -> sqlite3.Connection:

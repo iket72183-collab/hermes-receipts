@@ -12,7 +12,6 @@ from typing import Any
 
 SCHEMA_VERSION = 1
 PLUGIN_NAME = "hermes-receipts"
-PLUGIN_VERSION = "0.1.0"
 
 MIN_CHECKS = 1
 MAX_CHECKS = 20
@@ -34,8 +33,6 @@ WEBSITE_DEADLINE_SECONDS = 5.0
 
 ID_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$")
 CHECK_KINDS = frozenset({"file", "test", "website"})
-CHECK_STATES = frozenset({"passed", "failed", "unverified"})
-AGGREGATE_STATES = frozenset({"verified", "failed", "unverified"})
 
 # Model-supplied evidence must never be accepted as a check result.
 REJECTED_EVIDENCE_KEYS = frozenset({
